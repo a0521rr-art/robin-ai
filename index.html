@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Robin AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#101827;color:white;
+font-family:Tahoma,Arial,sans-serif;
+}
+.app{max-width:600px;margin:auto;padding:22px}
+header{display:flex;align-items:center;gap:12px;padding:15px 0}
+.logo{
+width:55px;height:55px;border-radius:17px;
+background:linear-gradient(135deg,#2878ff,#713bdb);
+display:grid;place-items:center;font-size:30px
+}
+h1{font-size:23px;margin:0}
+.sub{font-size:12px;color:#9caec9;margin-top:6px}
+.status{margin-right:auto;color:#65e6a3;font-size:12px}
+.welcome{
+margin-top:30px;padding:24px;border-radius:22px;
+background:linear-gradient(135deg,#1d3151,#252044);
+border:1px solid #354767;
+}
+.welcome h2{font-size:21px}
+.welcome p{color:#c3cee0;line-height:2;font-size:14px}
+.tools{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:12px;margin:22px 0
+}
+.tool{
+padding:18px 8px;border-radius:15px;
+background:#1b273a;border:1px solid #34445c;
+text-align:center;font-size:14px
+}
+.tool span{display:block;font-size:27px;margin-bottom:10px}
+.chat{
+background:#1b273a;border-radius:18px;
+padding:15px;border:1px solid #34445c
+}
+#messages{font-size:14px;line-height:2}
+.msg{padding:10px;margin:8px 0;border-radius:12px;background:#293b55}
+.user{background:#234c7c}
+.input{display:flex;gap:8px;margin-top:15px}
+input{
+flex:1;min-width:0;padding:13px;border-radius:12px;
+border:1px solid #43536c;background:#101827;color:white;
+font-size:14px
+}
+button{
+border:0;border-radius:12px;padding:13px 17px;
+background:#2878ff;color:white;font-size:14px
+}
+footer{text-align:center;color:#71829d;font-size:11px;margin-top:28px}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+<div class="logo">🤖</div>
+<div>
+<h1>رابین AI</h1>
+<div class="sub">دستیار هوشمند شخصی تو</div>
+</div>
+<div class="status">● آماده</div>
+</header>
+
+<section class="welcome">
+<h2>سلام! من رابین هستم 👋</h2>
+<p>به دستیار هوشمند خودت خوش آمدی. من آماده‌ام در گفتگو، یادگیری، برنامه‌ریزی و تولید محتوا کمکت کنم.</p>
+</section>
+
+<section class="tools">
+<div class="tool"><span>💬</span>گفتگوی هوشمند</div>
+<div class="tool"><span>🎨</span>تولید تصویر</div>
+<div class="tool"><span>📁</span>تحلیل فایل</div>
+<div class="tool"><span>🌐</span>جستجوی اینترنت</div>
+<div class="tool"><span>🎙️</span>دستیار صوتی</div>
+<div class="tool"><span>🧠</span>حافظه هوشمند</div>
+</section>
+
+<section class="chat">
+<div id="messages">
+<div class="msg">سلام! من رابین هستم. چه کاری برایت انجام بدهم؟</div>
+</div>
+<div class="input">
+<input id="question" placeholder="پیامت را بنویس..."
+onkeydown="if(event.key==='Enter')sendMessage()">
+<button onclick="sendMessage()">ارسال</button>
+</div>
+</section>
+
+<footer>Robin AI © 2026</footer>
+</main>
+
+<script>
+function sendMessage(){
+const input=document.getElementById('question');
+const box=document.getElementById('messages');
+const value=input.value.trim();
+if(!value)return;
+
+const user=document.createElement('div');
+user.className='msg user';
+user.textContent=value;
+box.appendChild(user);
+
+const answer=document.createElement('div');
+answer.className='msg';
+answer.textContent='پیامت دریافت شد! به‌زودی مغز هوشمند رابین را به من متصل می‌کنیم.';
+box.appendChild(answer);
+
+input.value='';
+}
+</script>
+</body>
+  </html>
+  
